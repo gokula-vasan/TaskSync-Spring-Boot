@@ -1,0 +1,49 @@
+/* Auth fields need explicit foreground colors in dark mode so text remains
+   visible while typing (including the browser's autofill rendering). */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+html.dark input,
+html.dark textarea,
+body.dark input,
+body.dark textarea,
+.dark input,
+.dark textarea {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] label,
+html.dark label,
+body.dark label,
+.dark label {
+  color: #cbd5e1 !important;
+}
+
+:root[data-theme="dark"] input::placeholder,
+html.dark input::placeholder,
+body.dark input::placeholder,
+.dark input::placeholder {
+  color: #94a3b8 !important;
+  opacity: 1;
+}
+
+input,
+textarea {
+  pointer-events: auto;
+  user-select: text;
+}
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+[data-theme="dark"] input,
+[data-theme="dark"] textarea {
+  color: #f8fafc !important;
+  -webkit-text-fill-color: #f8fafc !important;
+  caret-color: #f8fafc !important;
+}
+
+:root[data-theme="dark"] label,
+[data-theme="dark"] label {
+  color: #cbd5e1 !important;
+}
+
