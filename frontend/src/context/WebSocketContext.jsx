@@ -15,7 +15,7 @@ export function WebSocketProvider({ children }) {
   const queryClient = useQueryClient();
   const [connection, setConnection] = useState(() => {
     const currentToken = localStorage.getItem(TOKEN_KEY);
-    return { token: currentToken, status: currentToken ? 'connecting' : 'offline' };
+    return { token: currentToken, status: currentToken && WS_URL ? 'connecting' : 'offline' };
   });
   const clientRef = useRef(null);
   const seenRef = useRef(new Set());
@@ -23,7 +23,7 @@ export function WebSocketProvider({ children }) {
   const status = !token ? 'offline' : connection.token === token ? connection.status : 'connecting';
 
   useEffect(() => {
-    if (!token) return undefined;
+    if (!token || !WS_URL) return undefined;
     let alive = true;
     const report = (nextStatus) => { if (alive) setConnection({ token, status: nextStatus }); };
     const client = new Client({
@@ -46,7 +46,7 @@ export function WebSocketProvider({ children }) {
           queryClient.invalidateQueries({ queryKey: queryKeys.unread });
           queryClient.invalidateQueries({ queryKey: queryKeys.dashboard });
           const message = event.data?.message;
-          if (event.eventType === 'NOTIFICATION_CREATED' && message) toast(message, { icon: '•' });
+          if (event.eventType === 'NOTIFICATION_CREATED' && message) toast(message);
         });
         queryClient.invalidateQueries();
       },

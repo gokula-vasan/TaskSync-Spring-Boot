@@ -16,7 +16,7 @@ npm install
 npm run dev
 ```
 
-The default API URL is `http://localhost:8080/api` and the default WebSocket URL is `ws://localhost:8080/ws`. Override them in `.env.local` with `VITE_API_BASE_URL` and `VITE_WS_URL`. These settings are public client configuration. Never place `JWT_SECRET`, MySQL credentials, or other server-only secrets in a Vite environment variable.
+The example file supplies local development values for `VITE_API_BASE_URL` and `VITE_WS_URL`. Set these variables in `.env.local` to match your backend. The app does not embed a backend host fallback. These settings are public client configuration. Never place `JWT_SECRET`, MySQL credentials, or other server-only secrets in a Vite environment variable.
 
 Open `http://localhost:5173`. Register or sign in using the backend. The backend's `FRONTEND_ORIGIN` must match the browser origin exactly, including port.
 
