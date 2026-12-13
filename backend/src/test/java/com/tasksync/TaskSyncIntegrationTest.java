@@ -119,6 +119,14 @@ class TaskSyncIntegrationTest {
     }
 
     @Test
+    void healthEndpointIsPublicAndExposesMinimalStatus() throws Exception {
+        mvc.perform(get("/api/health"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.status").value("UP"))
+                .andExpect(jsonPath("$.*", org.hamcrest.Matchers.hasSize(1)));
+    }
+
+    @Test
     void corsPreflightAndSwaggerContractAreAvailable() throws Exception {
         mvc.perform(options("/api/tasks").header("Origin", "http://localhost:5173")
                         .header("Access-Control-Request-Method", "POST")

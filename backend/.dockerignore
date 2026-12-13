@@ -1,0 +1,28 @@
+# Build output
+target/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.jks
+*.key
+
+# Logs and local verification scratch
+*.log
+logs/
+live-check/
+
+# IDE, OS, and Git metadata
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Local Maven repository cache
+.m2/
