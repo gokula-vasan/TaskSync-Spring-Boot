@@ -1,8 +1,14 @@
-# TaskSync backend
+# TaskSync
 
-Java 27 / Spring Boot 4.2.0 backend for the TaskSync collaborative task manager. This repository section is backend-only.
+Java 27 / Spring Boot 4.2.0 backend and React/Vite frontend for the TaskSync collaborative task manager.
 
-## Prerequisites and database
+## Repository layout
+
+- `backend/` — Spring Boot REST + STOMP WebSocket API, Flyway migrations, and integration tests.
+- `frontend/` — React 19 / Vite SPA ([frontend/README.md](frontend/README.md), [docs/FRONTEND_SETUP.md](docs/FRONTEND_SETUP.md), [docs/FRONTEND_ARCHITECTURE.md](docs/FRONTEND_ARCHITECTURE.md)).
+- `docs/` — API, WebSocket, database, and integration documentation, OpenAPI spec, Postman collection, and test reports.
+
+## Backend prerequisites and database
 
 Install JDK 27, Maven 3.10.2 (or compatible), and MySQL 8. Create database and least-privilege user:
 
@@ -58,3 +64,15 @@ Live and automated verification status is recorded in [docs/BACKEND_TEST_REPORT.
 - **Database connection:** check MySQL is running, `tasksync_db` exists, and DB environment variables match the local account.
 - **Schema validation:** confirm the `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` values are available in the same terminal that starts Maven. Flyway startup messages should show validation and migration to the latest version before Hibernate validation. Existing databases that already contain tables but have no `flyway_schema_history` need their current schema reviewed before selecting a Flyway baseline; do not baseline blindly or edit a migration that has already been deployed.
 - **Browser CORS/WebSocket:** REST and WebSocket handshakes use the same required `FRONTEND_ORIGIN` value. Set it to the frontend's exact origin in each environment.
+
+## Frontend quick start
+
+From `frontend/`:
+
+```powershell
+Copy-Item .env.example .env.local
+npm install
+npm run dev
+```
+
+Vite serves the frontend at `http://localhost:5173`. See [frontend/README.md](frontend/README.md), [docs/FRONTEND_SETUP.md](docs/FRONTEND_SETUP.md), [docs/INTEGRATION_GUIDE.md](docs/INTEGRATION_GUIDE.md), and [docs/FRONTEND_TEST_REPORT.md](docs/FRONTEND_TEST_REPORT.md) for configuration, quality checks, and integration details.
